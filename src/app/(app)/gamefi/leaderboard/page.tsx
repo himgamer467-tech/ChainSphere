@@ -1,5 +1,4 @@
-import { Empty, PageHeader } from "@/components/ui";
+import Leaderboard from "@/components/Leaderboard";
+import { PageHeader } from "@/components/ui";
 
-export default function Leaderboard() {
-  return (<><PageHeader title="Leaderboard" sub="Ranks by server-validated XP." /><Empty title="Global" text="No players yet. The leaderboard opens with accounts and XP in Phase 5." /></>);
-}
+export default function Page() { return (<><PageHeader title="Leaderboard" sub="Ranks by server-validated XP (off-chain)." /><Leaderboard kind="xp" /></>); }

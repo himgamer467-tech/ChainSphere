@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useApp } from "./Providers";
 
 const NAV = [
   ["/dashboard", "Home", "⌂"],
@@ -12,6 +13,7 @@ const NAV = [
 
 export default function AppShell({ children }: { children: React.ReactNode }) {
   const path = usePathname();
+  const { address } = useApp();
   const links = (cls: string) => NAV.map(([href, label, icon]) => {
     const on = path === href || path.startsWith(`${href}/`);
     return <Link key={href} href={href} aria-current={on ? "page" : undefined} className={`${cls} ${on ? "bg-violet-100 text-violet-700" : "text-slate-500"}`}><span aria-hidden className="text-lg">{icon}</span><span>{label}</span></Link>;
@@ -25,7 +27,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
       <div className="min-w-0 flex-1">
         <div className="flex items-center justify-between border-b border-violet-100 bg-white px-4 py-3">
           <Link href="/" className="font-bold text-violet-700 md:invisible">ChainSphere</Link>
-          <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-800">Preview · wallet not connected</span>
+          <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-800">Amoy testnet · {address ? `${address.slice(0, 6)}…${address.slice(-4)}` : "no wallet"}</span>
         </div>
         <main className="fade-in mx-auto max-w-4xl p-4 pb-28 sm:p-8">{children}</main>
       </div>
