@@ -21,6 +21,7 @@ export default function WalletPanel() {
         {address && session && !isLinked && <button className="btn" disabled={busy} onClick={() => run(linkWallet)}>Verify wallet (free signature)</button>}
       </div>
       {err && <p role="alert" className="text-sm text-red-600">{err}</p>}
+      {err.startsWith("No browser wallet") && <a className="btn-ghost" href={`https://metamask.app.link/dapp/${window.location.host}${window.location.pathname}`}>Open in MetaMask app</a>}
     </section>
   );
 }
